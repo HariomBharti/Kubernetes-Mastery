@@ -1,0 +1,14 @@
+# PersistentVolume for PostgreSQL development storage.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: postgresql-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /var/lib/kubernetes-mastery/postgresql
+    type: DirectoryOrCreate
